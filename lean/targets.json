@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123321-2908-KriepkeBifixFreeCycleCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, every integer $m\\ge 2$, every bifix-free binary word $w$ of length $m$, and every positive integer $d$, the number of directed cycles of length $d$ of $F_w$ on $\\mathbb F_2^n$ equals the number of directed cycles of length $d$ of $\\chi^{(m)}=F_{0^{m-1}1}$ on the same space.",
+          "title": "Kriepke’s Conjecture 7.28 on cycle counts for bifix-free binary words",
+          "value": "The equality transfers the reference family’s cycle counts to every bifix-free binary word of the same length, including dimensions in which the maps have transient states."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$、每个整数 $m\\ge 2$、每个长度为 $m$ 的无边界二元词 $w$ 及每个正整数 $d$，映射 $F_w$ 在 $\\mathbb F_2^n$ 上长度为 $d$ 的有向循环数，等于映射 $\\chi^{(m)}=F_{0^{m-1}1}$ 在同一空间上长度为 $d$ 的有向循环数。",
+          "title": "Kriepke 关于无边界二元词的循环计数猜想 7.28",
+          "value": "该等式将参照族中各长度的循环数推广到同长度的所有无边界二元词，也适用于映射存在暂态的维度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Björn Kriepke"
+        ],
+        "locator": "arXiv:2611.41513v1, Chapter 7, Conjecture 7.28 (printed and PDF p. 87).",
+        "path": "README.md",
+        "prior_credit": "Björn Kriepke posed the conjecture and computed the cycle counts for the reference family in Chapter 7. The TrureTuring dossier credits the team’s Lean declaration Kriepke.result with the cycle-count equality for arbitrary bifix-free binary words.",
+        "revision": "51551030195c1ec4cb450dd4d8ae8153f13d5014",
+        "sha256": "efdf1d79f8b1f9f4dce7c6286490d1cf1ac095bf2b0d380f54c441bfb06f5ae0"
+      },
+      "state": "preparing",
+      "target_digest": "0cb0eaed30735dd98ca1bf89b8ec671c0cfdd3d83f13d49be06edfc6bac5f3f7"
+    }
+  }
 }
