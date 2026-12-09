@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The statement includes n equal to one, m equal to two, m greater than n, and dimensions divisible by the word length.",
+      "clause": "dimensions-and-word-length",
+      "conclusion": "The cycle-count equality must hold separately for every allowed pair, with the same dimension and word length on both sides.",
+      "definitions": "The dimension n specifies the coordinate set ZMod n of the finite binary state space, and m specifies the word coordinate set Fin m.",
+      "dependencies": "The finite-space interpretation comes from §2.4 on pages 11–13 and the lower bound on m comes from the reference family on page 4.",
+      "hypotheses": "The assumptions 0 < n and 2 ≤ m encode the positive finite dimension of §2.4 and the stated definition range of χ on page 4.",
+      "nonvacuity": "The pair n = 2 and m = 2 admits the bifix-free word 01, and arbitrary m ≥ 2 admits the zero-prefix reference word.",
+      "quantifiers": "Both the cyclic dimension n and the word length m are universally quantified before any word or cycle length is chosen.",
+      "scope_and_credit": "These parameters specialize Kriepke’s Conjecture 7.28 to its stated finite-space setting and include all positive dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 2 only l = 1 is tested, which compares the two letters. The empty prefix and the whole word lie outside the test.",
+      "clause": "bifix-free-binary-words",
+      "conclusion": "Every binary word satisfying the predicate enters the equality, regardless of its first bit, last bit, or number of ones.",
+      "definitions": "A word is a function from Fin m to ZMod 2, with a and m − l + a addressing the prefix and suffix at the same internal offset.",
+      "dependencies": "Remark 4.3 on page 29 supplies the proper-bifix convention for full-support binary landscapes, and page 87 quantifies over those strings.",
+      "hypotheses": "The predicate is imposed on each quantified binary word w, and the length bounds restrict the comparison to nonempty proper prefixes.",
+      "nonvacuity": "The reference word has a zero at the final coordinate of every proper prefix and a one at the final coordinate of the matching suffix.",
+      "quantifiers": "For every proper positive prefix length l the definition requires at least one mismatching coordinate a in Fin l.",
+      "scope_and_credit": "The formal predicate expresses the binary condition used by Kriepke on page 87 and leaves landscapes with unspecified letters to the broader problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When offsets wrap around or coincide, their casts into ZMod n refer to the same input coordinate and all word constraints still apply.",
+      "clause": "simultaneous-cyclic-update",
+      "conclusion": "The resulting coordinate function is the finite self-map id plus the indicator map for the right-sided landscape from the conjecture.",
+      "definitions": "The one-based offset 1 + r selects the bit to the right of s, and the indicator is added to x s in the field ZMod 2.",
+      "dependencies": "Section 2.4 on page 13 provides the reduction of site indices modulo n and the finite landscape match used in the update.",
+      "hypotheses": "The update itself is defined by the landscape match, and the target supplies the positive dimension and the bifix-free word conditions.",
+      "nonvacuity": "For n = m = 2 the word 01 can match: the next site is zero and the second offset returns to the current site, whose bit is one.",
+      "quantifiers": "At each site s the match test ranges over all word coordinates r and reads the single input state x.",
+      "scope_and_credit": "This is Kriepke’s right-sided full-support landscape on the finite binary space, with each output site evaluated from the original input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 the reference is 01, giving the original χ. In every dimension the update uses the same modular coordinate rule.",
+      "clause": "reference-word",
+      "conclusion": "Using this word in the same finite update gives χ⁽ᵐ⁾, the right side of the cycle-count comparison.",
+      "definitions": "The test r.val + 1 = m recognizes the last word position, so the other m − 1 positions all have the value zero.",
+      "dependencies": "The formula on page 4 and the definition of χ⁽ᵐ⁾ at the start of Chapter 7 identify the reference update and its word.",
+      "hypotheses": "The bound 2 ≤ m admits the reference family defined on page 4 and ensures the reference has a zero prefix followed by a one.",
+      "nonvacuity": "For each allowed m, Fin m contains its last coordinate and the reference word is itself an allowed bifix-free binary word.",
+      "quantifiers": "The reference word is fixed by m, and the definition assigns a value at every coordinate r in Fin m.",
+      "scope_and_credit": "Kriepke studies this reference family in Chapter 7, and the conjecture transfers its cycle counts to other bifix-free words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fixed points give singleton cycles at d = 1. Transient points supply no positive-period orbit, and an empty orbit range has cardinality zero.",
+      "clause": "exact-period-and-cycle-count",
+      "conclusion": "The quantity is the number of cycles of length exactly d, with one count for each orbit under the update.",
+      "definitions": "The range of periodicOrbit identifies all starting states of one directed cycle, and Nat.card counts the resulting distinct orbit sets.",
+      "dependencies": "Chapter 7 describes counts by exact length on page 69 and makes the distinction between states and cycles explicit in Theorem 7.12 on page 75.",
+      "hypotheses": "The parameter d is positive in the target, so members of the subtype are periodic points of the exact length requested.",
+      "nonvacuity": "The all-zero state is fixed for the reference and for every bifix-free word of length at least two, so the length-one count has a witness.",
+      "quantifiers": "Each positive d is considered independently, and the orbit map ranges over the subtype of states whose minimal period equals d.",
+      "scope_and_credit": "The definition matches Kriepke’s cycle multiplicities across the conjectured domain, including finite self-maps with transient states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes d = 1, lengths with count zero, dimensions divisible by m, and the case where w is the reference word.",
+      "clause": "equality-and-attribution",
+      "conclusion": "Equality of the exact cycle multiplicities for every positive length expresses the identical cycle structure conjectured on page 87.",
+      "definitions": "Both sides use the same cycleCount and update definitions, with w on the left and the reference word of length m on the right.",
+      "dependencies": "The paper statement relies on the fixed-dimension definitions and the cycle count convention in Chapter 7. The Lean goal uses Mathlib definitions.",
+      "hypotheses": "The entire target assumes only n > 0, m ≥ 2, bifix-freeness of w, and d > 0, as supplied by the frozen definitions and statement.",
+      "nonvacuity": "The admissible length-two words include 01 and 10, so the universally quantified assertion includes comparisons of distinct updates.",
+      "quantifiers": "The equality is asserted for every d > 0 after universally choosing the dimension, the word length, and a bifix-free word.",
+      "scope_and_credit": "Björn Kriepke posed Conjecture 7.28 and studied the reference family. The TrureTuring declaration Kriepke.result proves the full cycle-count equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ef4d08802d8350439be2b786353828b4ec73818313f6303fc4572f11c4423421",
+  "repository": "lean4human/L4H-20261209-123321-2908-KriepkeBifixFreeCycleCounts",
+  "reviewer_operation": "site-review-nYT9cw1CdY80TlKEyaX5F1fUx4_iz360y7svJadwZoo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean statement cover Conjecture 7.28 in full. The six clauses account for the common positive cyclic dimension, the reference family domain m ≥ 2, all binary words with no nonempty proper bifix, the simultaneous right-neighbor update modulo n, the reference word of m − 1 zeros followed by one, and equality of exact positive cycle multiplicities. The orbit range identifies starting points of the same cycle and the target includes dimensions with transient states. Kriepke posed this conjecture on page 87. The TrureTuring theorem is credited as the later formal proof.",
+  "source_digest": "efdf1d79f8b1f9f4dce7c6286490d1cf1ac095bf2b0d380f54c441bfb06f5ae0",
+  "target_id": "proposition"
+}

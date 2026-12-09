@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$, every integer $m\\ge 2$",
+      "id": "dimensions-and-word-length",
+      "lean_fragment": "∀ (n m : ℕ), 0 < n → 2 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $w=a_1\\cdots a_m$ is bifix-free if none of its nonempty proper prefixes equals the suffix of the same length.",
+      "id": "bifix-free-binary-words",
+      "lean_fragment": "def KriepkeCycles.BifixFree {m : ℕ} (w : Fin m → ZMod 2) : Prop :=\n  ∀ (l : ℕ) (_ : 0 < l) (hlt : l < m), ∃ a : Fin l,\n    w ⟨a.val, a.isLt.trans hlt⟩ ≠ w ⟨m - l + a.val, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(F_w(x))_s=x_s+\\mathbf 1_{\\{x_{s+i}=a_i\\text{ for all }1\\le i\\le m\\}}.\n$$\n\nSite indices are taken modulo $n$, and addition is in $\\mathbb F_2$.",
+      "id": "simultaneous-cyclic-update",
+      "lean_fragment": "def KriepkeCycles.update {n m : ℕ} (w : Fin m → ZMod 2)\n    (x : ZMod n → ZMod 2) (s : ZMod n) : ZMod 2 :=\n  x s + if ∀ r : Fin m, x (s + 1 + (r.val : ZMod n)) = w r then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reference word consists of $m-1$ zeros followed by a one.",
+      "id": "reference-word",
+      "lean_fragment": "def KriepkeCycles.referenceWord (m : ℕ) (r : Fin m) : ZMod 2 :=\n  if r.val + 1 = m then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle of length $d$ is the orbit of a state of least period $d$, counted once under cyclic changes of starting point.",
+      "id": "exact-period-and-cycle-count",
+      "lean_fragment": "noncomputable def KriepkeCycles.cycleCount {X : Type} (f : X → X) (d : ℕ) : ℕ :=\n  Nat.card (Set.range (fun x : {x : X // Function.minimalPeriod f x = d} =>\n    Function.periodicOrbit f x.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of directed cycles of length $d$ of $F_w$ on $\\mathbb F_2^n$ equals the number of directed cycles of length $d$ of $\\chi^{(m)}=F_{0^{m-1}1}$ on the same space.",
+      "id": "equality-and-attribution",
+      "lean_fragment": "∀ d : ℕ, 0 < d →\n        KriepkeCycles.cycleCount (KriepkeCycles.update (n := n) w) d =\n          KriepkeCycles.cycleCount\n            (KriepkeCycles.update (n := n) (KriepkeCycles.referenceWord m)) d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51551030195c1ec4cb450dd4d8ae8153f13d5014",
+  "reading": {
+    "en": {
+      "contribution": "The equality transfers the reference family’s cycle counts to every bifix-free binary word of the same length, including dimensions in which the maps have transient states.",
+      "credit": "Björn Kriepke posed Conjecture 7.28 on printed and PDF p. 87 of arXiv:2611.41513v1 and studied the reference family in Chapter 7. Theorem 7.12 gives the cycle-count formula under m ∤ n. The fixed TrureTuring declaration Kriepke.result proves the comparison for all positive cyclic dimensions, including m ∣ n.",
+      "motivation": "Chapter 7 studies the cycles of the finite binary update for a word of zeros ending in one. Conjecture 7.28 asks whether the counts remain the same when any bifix-free binary word of the same length is used, including cyclic dimensions in which transient states occur.",
+      "statement": "Prove that for every positive integer $n$, every integer $m\\ge 2$, every bifix-free binary word $w$ of length $m$, and every positive integer $d$, the number of directed cycles of length $d$ of $F_w$ on $\\mathbb F_2^n$ equals the number of directed cycles of length $d$ of $\\chi^{(m)}=F_{0^{m-1}1}$ on the same space.",
+      "title": "Kriepke’s Conjecture 7.28 on cycle counts for bifix-free binary words"
+    },
+    "zh": {
+      "contribution": "该等式将参照族中各长度的循环数推广到同长度的所有无边界二元词，也适用于映射存在暂态的维度。",
+      "credit": "Björn Kriepke 在 arXiv:2611.41513v1 的印刷页与 PDF 第 87 页提出猜想 7.28，并在第 7 章研究参照族。定理 7.12 的循环计数公式明列条件 m ∤ n。固定的 TrureTuring 声明 Kriepke.result 证明了所有正循环维度下的循环计数相等，包括 m ∣ n。",
+      "motivation": "论文第 7 章研究以若干个零和末尾一个一组成的词所定义的有限二元更新。猜想 7.28 询问改用任意同长度的无边界二元词后，各长度的循环数是否相同，也涵盖存在暂态的循环维度。",
+      "statement": "证明对每个正整数 $n$、每个整数 $m\\ge 2$、每个长度为 $m$ 的无边界二元词 $w$ 及每个正整数 $d$，映射 $F_w$ 在 $\\mathbb F_2^n$ 上长度为 $d$ 的有向循环数，等于映射 $\\chi^{(m)}=F_{0^{m-1}1}$ 在同一空间上长度为 $d$ 的有向循环数。",
+      "title": "Kriepke 关于无边界二元词的循环计数猜想 7.28"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-123321-2908-KriepkeBifixFreeCycleCounts",
+  "review_scope": {
+    "boundary_cases": "The domains include n = 1, m = 2, m > n, and m ∣ n. Modular indexing applies when offsets coincide, with all letter tests evaluated on the same input state. The cases d = 1 and an empty set of exact-period cycles yield singleton orbits and count zero, respectively. Transient states contribute no positive-period cycles.",
+    "correspondence": {
+      "conclusion": "For each admissible n, m, w and d, both updates act on the same ZMod n → ZMod 2 state space and have the same number of distinct directed cycles of length exactly d.",
+      "correspondence": "The leading binders fix a common cyclic dimension and word length. The word binder and BifixFree predicate express the binary full-support condition in Remark 4.3. The update test shifts each word index by one to read positions s + 1 through s + m modulo n. The last-letter test gives the word 0^{m-1}1 for χ⁽ᵐ⁾. The minimal-period subtype selects exact period d and the orbit range counts each cycle once. Equality of these counts at every positive d expresses the identical cycle structure in Conjecture 7.28.",
+      "definitions": "KriepkeCycles.BifixFree finds a mismatching position between each nonempty proper prefix and its same-length suffix. KriepkeCycles.update adds the right-neighbor match indicator in ZMod 2 at every site using the same input state. KriepkeCycles.referenceWord puts a one at the last position and zeros elsewhere. KriepkeCycles.cycleCount counts the range of the orbit map restricted to states of minimal period d.",
+      "hypotheses": "The theorem quantifies over natural numbers n and m subject to 0 < n and 2 ≤ m, then over every w : Fin m → ZMod 2 satisfying KriepkeCycles.BifixFree w, and finally over each natural number d with 0 < d.",
+      "reviewer": "site-review-nYT9cw1CdY80TlKEyaX5F1fUx4_iz360y7svJadwZoo",
+      "scope": "The review covers Björn Kriepke’s Conjecture 7.28 in arXiv:2611.41513v1, printed and PDF p. 87, for full-support right-sided binary landscapes. The versioned HTML labels the same statement Conjecture 6.28. The comparison covers all positive cyclic dimensions, including those divisible by m. The original conjecture and reference family are credited to Kriepke, and the formal proof of the comparison is credited to TrureTuring.",
+      "source_statement": "Prove that for every positive integer $n$, every integer $m\\ge 2$, every bifix-free binary word $w$ of length $m$, and every positive integer $d$, the number of directed cycles of length $d$ of $F_w$ on $\\mathbb F_2^n$ equals the number of directed cycles of length $d$ of $\\chi^{(m)}=F_{0^{m-1}1}$ on the same space."
+    },
+    "dependencies": "The finite state space and modular indexing come from §2.4, pp. 11–13. The reference family is defined for m ≥ 2 on p. 4 and identified by its word on p. 69. Remark 4.3 on p. 29 supplies bifix-freeness. Chapter 7 on p. 69 and Theorem 7.12 on p. 75 supply the exact cycle-count convention. The Lean target uses Mathlib’s Function.minimalPeriod, Function.periodicOrbit and Nat.card.",
+    "domains": "The dimension n and cycle length d are positive integers and the word length m is an integer at least two. Words have domain Fin m and values in ZMod 2, and states have domain ZMod n and values in ZMod 2. Both updates use the same n, and the reference word has the same m as w.",
+    "nonvacuity": "The reference word is bifix-free for every m ≥ 2 because the last position of each proper prefix is zero and the last position of its matching suffix is one. The words 01 and 10 at n = m = 2 give distinct admissible updates. The all-zero state is fixed for every admissible word, so the count at d = 1 has a witness.",
+    "preparer": "site-publication-51551030195c1ec4cb450dd4d8ae8153f13d5014",
+    "reviewer": "site-review-nYT9cw1CdY80TlKEyaX5F1fUx4_iz360y7svJadwZoo",
+    "source_sha256": "efdf1d79f8b1f9f4dce7c6286490d1cf1ac095bf2b0d380f54c441bfb06f5ae0",
+    "target_digest": "0cb0eaed30735dd98ca1bf89b8ec671c0cfdd3d83f13d49be06edfc6bac5f3f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Björn Kriepke"
+    ],
+    "locator": "arXiv:2611.41513v1, Chapter 7, Conjecture 7.28 (printed and PDF p. 87).",
+    "path": "README.md",
+    "prior_credit": "Björn Kriepke posed the conjecture and computed the cycle counts for the reference family in Chapter 7. The TrureTuring dossier credits the team’s Lean declaration Kriepke.result with the cycle-count equality for arbitrary bifix-free binary words.",
+    "revision": "51551030195c1ec4cb450dd4d8ae8153f13d5014",
+    "sha256": "efdf1d79f8b1f9f4dce7c6286490d1cf1ac095bf2b0d380f54c441bfb06f5ae0"
+  },
+  "source_digest": "efdf1d79f8b1f9f4dce7c6286490d1cf1ac095bf2b0d380f54c441bfb06f5ae0",
+  "sources": {
+    "README.md": {
+      "sha256": "efdf1d79f8b1f9f4dce7c6286490d1cf1ac095bf2b0d380f54c441bfb06f5ae0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Dynamics.PeriodicPts.Defs\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- Every nonempty proper prefix differs from the suffix of the same length. -/\ndef KriepkeCycles.BifixFree {m : ℕ} (w : Fin m → ZMod 2) : Prop :=\n  ∀ (l : ℕ) (_ : 0 < l) (hlt : l < m), ∃ a : Fin l,\n    w ⟨a.val, a.isLt.trans hlt⟩ ≠ w ⟨m - l + a.val, by omega⟩\n\n/-- Flip the bit at a site exactly when the word matches the following bits. -/\ndef KriepkeCycles.update {n m : ℕ} (w : Fin m → ZMod 2)\n    (x : ZMod n → ZMod 2) (s : ZMod n) : ZMod 2 :=\n  x s + if ∀ r : Fin m, x (s + 1 + (r.val : ZMod n)) = w r then 1 else 0\n\n/-- The reference word with a single 1 in its last position. -/\ndef KriepkeCycles.referenceWord (m : ℕ) (r : Fin m) : ZMod 2 :=\n  if r.val + 1 = m then 1 else 0\n\n/-- The range of the orbit map counts each cycle once, regardless of starting point. -/\nnoncomputable def KriepkeCycles.cycleCount {X : Type} (f : X → X) (d : ℕ) : ℕ :=\n  Nat.card (Set.range (fun x : {x : X // Function.minimalPeriod f x = d} =>\n    Function.periodicOrbit f x.val))\n\n/-- Kriepke's Conjecture 7.28, arXiv:2611.41513v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 0 < n → 2 ≤ m →\n    ∀ w : Fin m → ZMod 2, KriepkeCycles.BifixFree w →\n      ∀ d : ℕ, 0 < d →\n        KriepkeCycles.cycleCount (KriepkeCycles.update (n := n) w) d =\n          KriepkeCycles.cycleCount\n            (KriepkeCycles.update (n := n) (KriepkeCycles.referenceWord m)) d\n",
+    "state": "preparing",
+    "target_digest": "0cb0eaed30735dd98ca1bf89b8ec671c0cfdd3d83f13d49be06edfc6bac5f3f7"
+  },
+  "target_id": "proposition"
+}
