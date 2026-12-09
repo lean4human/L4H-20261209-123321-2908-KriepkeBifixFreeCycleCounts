@@ -24,6 +24,30 @@
           "value": "该等式将参照族中各长度的循环数推广到同长度的所有无边界二元词，也适用于映射存在暂态的维度。"
         }
       },
+      "review": {
+        "boundary_cases": "The domains include n = 1, m = 2, m > n, and m ∣ n. Modular indexing applies when offsets coincide, with all letter tests evaluated on the same input state. The cases d = 1 and an empty set of exact-period cycles yield singleton orbits and count zero, respectively. Transient states contribute no positive-period cycles.",
+        "correspondence": {
+          "conclusion": "For each admissible n, m, w and d, both updates act on the same ZMod n → ZMod 2 state space and have the same number of distinct directed cycles of length exactly d.",
+          "correspondence": "The leading binders fix a common cyclic dimension and word length. The word binder and BifixFree predicate express the binary full-support condition in Remark 4.3. The update test shifts each word index by one to read positions s + 1 through s + m modulo n. The last-letter test gives the word 0^{m-1}1 for χ⁽ᵐ⁾. The minimal-period subtype selects exact period d and the orbit range counts each cycle once. Equality of these counts at every positive d expresses the identical cycle structure in Conjecture 7.28.",
+          "definitions": "KriepkeCycles.BifixFree finds a mismatching position between each nonempty proper prefix and its same-length suffix. KriepkeCycles.update adds the right-neighbor match indicator in ZMod 2 at every site using the same input state. KriepkeCycles.referenceWord puts a one at the last position and zeros elsewhere. KriepkeCycles.cycleCount counts the range of the orbit map restricted to states of minimal period d.",
+          "hypotheses": "The theorem quantifies over natural numbers n and m subject to 0 < n and 2 ≤ m, then over every w : Fin m → ZMod 2 satisfying KriepkeCycles.BifixFree w, and finally over each natural number d with 0 < d.",
+          "reviewer": "site-review-nYT9cw1CdY80TlKEyaX5F1fUx4_iz360y7svJadwZoo",
+          "scope": "The review covers Björn Kriepke’s Conjecture 7.28 in arXiv:2611.41513v1, printed and PDF p. 87, for full-support right-sided binary landscapes. The versioned HTML labels the same statement Conjecture 6.28. The comparison covers all positive cyclic dimensions, including those divisible by m. The original conjecture and reference family are credited to Kriepke, and the formal proof of the comparison is credited to TrureTuring.",
+          "source_statement": "Prove that for every positive integer $n$, every integer $m\\ge 2$, every bifix-free binary word $w$ of length $m$, and every positive integer $d$, the number of directed cycles of length $d$ of $F_w$ on $\\mathbb F_2^n$ equals the number of directed cycles of length $d$ of $\\chi^{(m)}=F_{0^{m-1}1}$ on the same space."
+        },
+        "dependencies": "The finite state space and modular indexing come from §2.4, pp. 11–13. The reference family is defined for m ≥ 2 on p. 4 and identified by its word on p. 69. Remark 4.3 on p. 29 supplies bifix-freeness. Chapter 7 on p. 69 and Theorem 7.12 on p. 75 supply the exact cycle-count convention. The Lean target uses Mathlib’s Function.minimalPeriod, Function.periodicOrbit and Nat.card.",
+        "domains": "The dimension n and cycle length d are positive integers and the word length m is an integer at least two. Words have domain Fin m and values in ZMod 2, and states have domain ZMod n and values in ZMod 2. Both updates use the same n, and the reference word has the same m as w.",
+        "evidence": {
+          "audit_sha256": "098f8953fb06681de1331a5941407ab2c22fc07488cee3bdfa7087665c93bf05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ef4d08802d8350439be2b786353828b4ec73818313f6303fc4572f11c4423421"
+        },
+        "nonvacuity": "The reference word is bifix-free for every m ≥ 2 because the last position of each proper prefix is zero and the last position of its matching suffix is one. The words 01 and 10 at n = m = 2 give distinct admissible updates. The all-zero state is fixed for every admissible word, so the count at d = 1 has a witness.",
+        "preparer": "site-publication-51551030195c1ec4cb450dd4d8ae8153f13d5014",
+        "reviewer": "site-review-nYT9cw1CdY80TlKEyaX5F1fUx4_iz360y7svJadwZoo",
+        "source_sha256": "efdf1d79f8b1f9f4dce7c6286490d1cf1ac095bf2b0d380f54c441bfb06f5ae0",
+        "target_digest": "0cb0eaed30735dd98ca1bf89b8ec671c0cfdd3d83f13d49be06edfc6bac5f3f7"
+      },
       "source": {
         "authors": [
           "Björn Kriepke"
@@ -34,7 +58,7 @@
         "revision": "51551030195c1ec4cb450dd4d8ae8153f13d5014",
         "sha256": "efdf1d79f8b1f9f4dce7c6286490d1cf1ac095bf2b0d380f54c441bfb06f5ae0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0cb0eaed30735dd98ca1bf89b8ec671c0cfdd3d83f13d49be06edfc6bac5f3f7"
     }
   }
